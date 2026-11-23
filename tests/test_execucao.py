@@ -5,7 +5,14 @@ import logging
 
 import pytest
 
-from shared.execucao import FiltroDeExecucao, NomeInvalido, execucao
+from shared.execucao import (
+    FiltroDeExecucao,
+    NomeInvalido,
+    SemExecucao,
+    atual,
+    execucao,
+    medir,
+)
 from shared.registro import FormatoJson
 
 
@@ -74,3 +81,29 @@ def test_rotulo_fora_do_padrao_e_recusado(nome, tmp_path):
 def test_contagem_negativa_e_recusada():
     with execucao("p5", "treinar") as ex, pytest.raises(ValueError):
         ex.contar("lidas", -1)
+
+
+def test_decorador_mede_o_comando_e_expoe_a_execucao(tmp_path, monkeypatch):
+    monkeypatch.setenv("PIPELINE_METRICAS_DIR", str(tmp_path))
+
+    @medir("p6", "analisar")
+    def comando(pessoas: int = 10) -> None:
+        atual().contar("pessoas", pessoas)
+
+    comando(pessoas=60)
+    assert 'tipo="pessoas"} 60.0' in _ler(tmp_path / "p6_analisar.prom")
+
+
+def test_decorador_mantem_a_assinatura_para_o_typer():
+    import inspect
+
+    @medir("p6", "analisar")
+    def comando(pessoas: int = 10) -> None:
+        pass
+
+    assert list(inspect.signature(comando).parameters) == ["pessoas"]
+
+
+def test_atual_fora_de_execucao_levanta_erro():
+    with pytest.raises(SemExecucao):
+        atual()

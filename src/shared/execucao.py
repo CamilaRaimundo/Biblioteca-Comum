@@ -23,7 +23,9 @@ num arquivo separado: uma falha depois não apaga a data do último sucesso.
 
 from __future__ import annotations
 
+import functools
 import logging
+import os
 import re
 import time
 import uuid
@@ -37,6 +39,7 @@ from prometheus_client import CollectorRegistry, Gauge, write_to_textfile
 
 _log = logging.getLogger("shared.execucao")
 _atual: ContextVar[str | None] = ContextVar("execucao_atual", default=None)
+_objeto_atual: ContextVar[Execucao | None] = ContextVar("execucao_objeto", default=None)
 
 # Nome de projeto, etapa e motivo viram rótulo de métrica e nome de arquivo.
 # Lista fechada de caracteres: nada de barra, ponto ou espaço vindo de fora.
@@ -51,6 +54,13 @@ def _conferir(nome: str) -> str:
     if not NOME_VALIDO.match(nome):
         raise NomeInvalido(f"use só minúscula, dígito e sublinhado: {nome!r}")
     return nome
+
+
+def _normalizar(motivo: str) -> str:
+    """Motivo de rejeição vem do dado (nome de coluna, regra). Em vez de
+    derrubar o pipeline por um caractere, vira rótulo seguro."""
+    limpo = re.sub(r"[^a-z0-9_]+", "_", motivo.lower()).strip("_")[:40]
+    return limpo or "sem_motivo"
 
 
 class FiltroDeExecucao(logging.Filter):
@@ -80,7 +90,7 @@ class Execucao:
     def rejeitar(self, motivo: str, quantidade: int) -> None:
         if quantidade < 0:
             raise ValueError("quantidade não pode ser negativa")
-        chave = _conferir(motivo)
+        chave = _normalizar(motivo)
         self.rejeitadas[chave] = self.rejeitadas.get(chave, 0) + quantidade
 
 
@@ -146,6 +156,7 @@ def execucao(
 ) -> Iterator[Execucao]:
     atual = Execucao(_conferir(projeto), _conferir(etapa))
     token = _atual.set(atual.id)
+    token_objeto = _objeto_atual.set(atual)
     inicio = time.perf_counter()
     _log.info("execução iniciada", extra={"projeto": projeto, "etapa": etapa})
     sucesso = False
@@ -167,4 +178,42 @@ def execucao(
         )
         if pasta_metricas is not None:
             _gravar(pasta_metricas, atual, duracao, sucesso, relogio())
+        _objeto_atual.reset(token_objeto)
         _atual.reset(token)
+
+
+class SemExecucao(RuntimeError):
+    """`atual()` chamado fora de uma execução."""
+
+
+def atual() -> Execucao:
+    """A execução em andamento, para o comando registrar as contagens."""
+    corrente = _objeto_atual.get()
+    if corrente is None:
+        raise SemExecucao("nenhuma execução em andamento")
+    return corrente
+
+
+def pasta_de_metricas() -> Path:
+    """Pasta lida pelo textfile collector. Vem do ambiente (12-Factor)."""
+    return Path(os.environ.get("PIPELINE_METRICAS_DIR", "metricas"))
+
+
+def medir(projeto: str, etapa: str) -> Callable[[Callable[..., None]], Callable[..., None]]:
+    """Decorador para comando de linha de comando: a função inteira vira uma execução.
+
+    `functools.wraps` mantém a assinatura original, que é o que o Typer lê para
+    montar as opções do comando.
+    """
+    _conferir(projeto)
+    _conferir(etapa)
+
+    def decorador(funcao: Callable[..., None]) -> Callable[..., None]:
+        @functools.wraps(funcao)
+        def envolvida(*args: object, **kwargs: object) -> None:
+            with execucao(projeto, etapa, pasta_de_metricas()):
+                funcao(*args, **kwargs)
+
+        return envolvida
+
+    return decorador
