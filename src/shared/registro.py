@@ -109,6 +109,10 @@ def configurar(
                 datefmt="%H:%M:%S",
             )
         )
+    # Toda linha escrita durante uma execução de pipeline leva o id dela.
+    from shared.execucao import FiltroDeExecucao
+
+    saida.addFilter(FiltroDeExecucao())
     raiz.addHandler(saida)
     raiz.setLevel(nivel)
 
