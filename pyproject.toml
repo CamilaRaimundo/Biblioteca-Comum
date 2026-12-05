@@ -9,14 +9,14 @@ version = "1.0.0"
 description = "Utilitarios comuns aos projetos do portfolio de BI"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "pandas>=2.2",
-    "pyarrow>=18.0",
-    "pandera>=0.22",
+    "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
+    "pandera>=0.36.0",
     "Faker>=33.0",
     "python-dotenv>=1.0",
     "SQLAlchemy>=2.0",
-    "psycopg[binary]>=3.2",
-    "duckdb>=1.1",
+    "psycopg[binary]>=3.3.9",
+    "duckdb>=2.0.1",
     "requests>=2.32",
     "prometheus-client>=0.21",
 ]
@@ -55,14 +55,14 @@ filterwarnings = ["error::DeprecationWarning:shared.*"]
 
 [dependency-groups]
 dev = [
-    "pytest>=8.3",
+    "pytest>=9.2.0",
     "pytest-cov>=6.0",
     "pytest-xdist>=3.6",
-    "hypothesis>=6.122",
-    "mypy>=1.14",
-    "ruff>=0.9",
-    "pandas-stubs>=2.2",
-    "types-requests>=2.32",
+    "hypothesis>=6.170.23",
+    "mypy>=2.4.1",
+    "ruff>=0.17.6",
+    "pandas-stubs>=3.1.0.261029",
+    "types-requests>=2.33.0.20261030",
     "pre-commit>=4.0",
 ]
 
@@ -124,7 +124,7 @@ show_error_codes = true
 [[tool.mypy.overrides]]
 module = [
     "pandera.*",
-    "faker.*",
+    "faker>=40.63.0",
     "duckdb.*",
     "pyodbc.*",
     "streamlit.*",
