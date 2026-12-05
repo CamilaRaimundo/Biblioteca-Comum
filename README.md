@@ -1,7 +1,7 @@
 # Biblioteca comum do portfólio
 
 Código que mais de um projeto do
-[portfólio de BI e ciência de dados](https://github.com/CamilaRaimundo/portfolio-dados)
+[Portfólio de Ciência de Dados](https://github.com/CamilaRaimundo/Portfolio-Ciencia-de-Dados)
 usa. Só entra aqui o que já apareceu repetido em dois projetos. Regra de
 negócio fica no projeto dela, para o domínio de cada um continuar visível.
 
@@ -24,13 +24,13 @@ negócio fica no projeto dela, para o domínio de cada um continuar visível.
 ## Quem usa
 
 Os onze projetos do portfólio, do
-[P1](https://github.com/CamilaRaimundo/p1-mis-recuperacao-credito) ao
-[P11](https://github.com/CamilaRaimundo/p11-robo-conciliacao). Cada um
+[MIS de Recuperação de Crédito](https://github.com/CamilaRaimundo/MIS-Recuperacao-de-Credito) ao
+[Robô de Conciliação](https://github.com/CamilaRaimundo/Robo-de-Conciliacao). Cada um
 instala esta biblioteca direto do GitHub, presa a uma versão:
 
 ```toml
 [tool.uv.sources]
-shared = { git = "https://github.com/CamilaRaimundo/biblioteca-comum", tag = "v1.0.0" }
+shared = { git = "https://github.com/CamilaRaimundo/Biblioteca-Comum", tag = "v1.0.0" }
 ```
 
 ## Como rodar
