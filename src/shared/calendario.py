@@ -94,7 +94,7 @@ def montar(inicio: date, fim: date) -> pd.DataFrame:
     df["ano_mes"] = df["data"].dt.strftime("%Y-%m")
     df["trimestre"] = df["data"].dt.quarter
     df["semana_do_ano"] = df["data"].dt.isocalendar().week.astype(int)
-    df["dia_da_semana"] = df["data"].dt.dayofweek  # 0 = segunda
+    df["dia_da_semana"] = df["data"].dt.day_of_week  # 0 = segunda
     df["nome_do_dia"] = df["dia_da_semana"].map(
         {0: "Segunda", 1: "Terca", 2: "Quarta", 3: "Quinta", 4: "Sexta", 5: "Sabado", 6: "Domingo"}
     )
