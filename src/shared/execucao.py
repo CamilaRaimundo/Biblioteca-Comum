@@ -10,7 +10,7 @@ de uma execução é o mesmo em todos os projetos:
 
 Uso:
 
-    with execucao("p1", "executar", pasta_metricas) as ex:
+    with execucao("mis_credito", "executar", pasta_metricas) as ex:
         ex.contar("lidas", 1200)
         ex.rejeitar("data_invalida", 3)
 

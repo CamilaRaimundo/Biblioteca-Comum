@@ -123,5 +123,5 @@ def configurar(
 
 
 def obter(nome: str) -> logging.Logger:
-    """Logger nomeado pelo modulo que chama, no padrao ``p1.pipeline.silver``."""
+    """Logger nomeado pelo modulo que chama, no padrao ``mis_credito.pipeline.silver``."""
     return logging.getLogger(nome)

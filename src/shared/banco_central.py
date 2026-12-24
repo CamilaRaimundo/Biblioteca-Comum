@@ -1,7 +1,7 @@
 """Cliente do SGS, o sistema de series temporais do Banco Central.
 
-Dois projetos usam: o P1 ancora a carteira simulada de cobranca na
-inadimplencia real, e o P4 deflaciona receita pelo IPCA. Por isso o cliente
+Dois projetos usam: o MIS de Recuperação de Crédito ancora a carteira simulada de cobranca na
+inadimplencia real, e o Analytics Engineering deflaciona receita pelo IPCA. Por isso o cliente
 mora aqui e nao dentro de um deles.
 
 A API e aberta e nao pede autenticacao. O endereco segue o padrao

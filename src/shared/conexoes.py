@@ -145,7 +145,7 @@ def duckdb_em_memoria() -> Iterator[duckdb.DuckDBPyConnection]:
     """Banco descartavel para teste de SQL.
 
     Fecha sozinho no fim do bloco. Nao serve para tudo: o DuckDB nao tem a
-    mesma sintaxe do PostgreSQL em alguns pontos, e por isso as consultas do P3
+    mesma sintaxe do PostgreSQL em alguns pontos, e por isso as consultas do SQL Analítico
     tambem rodam no PostgreSQL real nos testes de integracao.
     """
     import duckdb
