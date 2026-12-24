@@ -2,7 +2,7 @@
 
 O ponto que justifica este modulo existir: gravar o mesmo DataFrame duas vezes
 tem que gerar dois arquivos com o mesmo hash. Sem isso o teste de
-reprodutibilidade do P1 nao teria como existir.
+reprodutibilidade do MIS de Recuperação de Crédito nao teria como existir.
 """
 
 from __future__ import annotations

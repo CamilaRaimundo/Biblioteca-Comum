@@ -103,7 +103,7 @@ def ler_parquet(origem: Path) -> pd.DataFrame:
 def hash_do_arquivo(caminho: Path) -> str:
     """sha256 em pedacos, para o teste de reprodutibilidade.
 
-    Em pedacos e nao de uma vez porque a base do P1 passa de 100 MB e carregar
+    Em pedacos e nao de uma vez porque a base do MIS de Recuperação de Crédito passa de 100 MB e carregar
     tudo na memoria so para calcular hash nao faz sentido.
     """
     digest = hashlib.sha256()
@@ -138,7 +138,7 @@ def listar_csvs(pasta: Path, padrao: str = "*.csv") -> list[Path]:
     """Lista CSVs em ordem alfabetica.
 
     A ordenacao importa: ``glob`` devolve na ordem do sistema de arquivos, que
-    muda entre Windows e Linux. Sem ``sorted``, a consolidacao do P2 sairia com
+    muda entre Windows e Linux. Sem ``sorted``, a consolidacao do Relatório Gerencial em Excel sairia com
     as linhas em ordem diferente em cada maquina e o hash nao bateria.
     """
     return sorted(pasta.glob(padrao))

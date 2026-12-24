@@ -28,7 +28,7 @@ def limpar_logging():
 
 
 def _registro(mensagem: str = "teste", **extras: object) -> logging.LogRecord:
-    registro = logging.LogRecord("p1.teste", logging.INFO, "a.py", 1, mensagem, None, None)
+    registro = logging.LogRecord("mis_credito.teste", logging.INFO, "a.py", 1, mensagem, None, None)
     for chave, valor in extras.items():
         setattr(registro, chave, valor)
     return registro
@@ -46,7 +46,7 @@ class TestFormatoJson:
     def test_nivel_e_origem_corretos(self):
         saida = json.loads(FormatoJson().format(_registro()))
         assert saida["nivel"] == "INFO"
-        assert saida["origem"] == "p1.teste"
+        assert saida["origem"] == "mis_credito.teste"
 
     def test_campos_extras_entram_no_objeto(self):
         saida = json.loads(FormatoJson().format(_registro(linhas=1500, etapa="silver")))
@@ -77,7 +77,7 @@ class TestFormatoJson:
             import sys
 
             registro = logging.LogRecord(
-                "p1", logging.ERROR, "a.py", 1, "falhou", None, sys.exc_info()
+                "mis_credito", logging.ERROR, "a.py", 1, "falhou", None, sys.exc_info()
             )
         saida = json.loads(FormatoJson().format(registro))
         assert "ValueError" in saida["excecao"]
@@ -90,26 +90,26 @@ class TestConfigurar:
 
     def test_escreve_em_stderr_e_nao_em_stdout(self, capsys):
         configurar("INFO", json_saida=False, forcar=True)
-        obter("p1.teste").info("mensagem de teste")
+        obter("mis_credito.teste").info("mensagem de teste")
         capturado = capsys.readouterr()
         assert "mensagem de teste" in capturado.err
         assert capturado.out == ""
 
     def test_modo_json_sai_json(self, capsys):
         configurar("INFO", json_saida=True, forcar=True)
-        obter("p1.teste").info("evento", extra={"linhas": 7})
+        obter("mis_credito.teste").info("evento", extra={"linhas": 7})
         assert json.loads(capsys.readouterr().err.strip())["linhas"] == 7
 
     def test_respeita_a_variavel_de_ambiente(self, monkeypatch, capsys):
         monkeypatch.setenv("LOG_JSON", "1")
         configurar("INFO", forcar=True)
-        obter("p1").info("x")
+        obter("mis_credito").info("x")
         json.loads(capsys.readouterr().err.strip())  # levanta se nao for JSON
 
     def test_nivel_filtra(self, capsys):
         configurar("WARNING", json_saida=False, forcar=True)
-        obter("p1").debug("nao deve aparecer")
-        obter("p1").warning("deve aparecer")
+        obter("mis_credito").debug("nao deve aparecer")
+        obter("mis_credito").warning("deve aparecer")
         saida = capsys.readouterr().err
         assert "nao deve aparecer" not in saida
         assert "deve aparecer" in saida
@@ -132,7 +132,7 @@ class TestConfigurar:
 
 class TestObter:
     def test_devolve_logger_com_o_nome_pedido(self):
-        assert obter("p1.pipeline.silver").name == "p1.pipeline.silver"
+        assert obter("mis_credito.pipeline.silver").name == "mis_credito.pipeline.silver"
 
     def test_mesmo_nome_mesmo_objeto(self):
-        assert obter("p1.x") is obter("p1.x")
+        assert obter("mis_credito.x") is obter("mis_credito.x")

@@ -73,7 +73,7 @@ class TestDividir:
 
     @given(st.integers(min_value=0, max_value=10_000), st.integers(min_value=1, max_value=10_000))
     def test_taxa_de_parte_sobre_todo_fica_entre_zero_e_um(self, parte: int, total: int):
-        # Invariante dos KPIs do P1: toda taxa e parte sobre todo, entao nunca
+        # Invariante dos KPIs do MIS de Recuperação de Crédito: toda taxa e parte sobre todo, entao nunca
         # pode passar de 1 quando a parte esta contida no todo.
         assume(parte <= total)
         taxa = dividir(parte, total)
